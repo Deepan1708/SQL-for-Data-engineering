@@ -174,3 +174,146 @@ INNER JOIN is commonly used to combine:
 - Transactions with customer details.
 
 ---
+# 5. LEFT JOIN
+
+## Definition
+
+LEFT JOIN returns all records from the left table and matching records from the right table.
+
+If no matching record exists, SQL returns NULL for the right table's columns.
+
+## Syntax
+
+```sql
+SELECT columns
+FROM table1
+LEFT JOIN table2
+ON table1.column = table2.column;
+```
+
+## Example
+
+Display all employees, including employees without departments.
+
+```sql
+SELECT
+    e.employee_id,
+    e.employee_name,
+    d.department_name
+FROM Employees e
+LEFT JOIN Departments d
+ON e.department_id = d.department_id;
+```
+
+## Expected Output
+
+| employee_id | employee_name | department_name |
+|-------------|---------------|-----------------|
+| 101 | Arun | IT |
+| 102 | Deepan | HR |
+| 103 | Priya | IT |
+| 104 | Karthik | Finance |
+| 105 | Rahul | NULL |
+
+## Explanation
+
+- Every employee is included.
+- Employees with matching departments display their department names.
+- Employees without matching departments display NULL.
+
+### Real-World Use Case
+
+LEFT JOIN is useful for identifying missing relationships.
+
+Examples:
+
+- Customers who have never placed orders.
+- Employees without assigned departments.
+- Products without sales.
+- Users without login activity.
+
+## Find Employees Without Departments
+
+```sql
+SELECT
+    e.employee_id,
+    e.employee_name
+FROM Employees e
+LEFT JOIN Departments d
+ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+```
+
+### Expected Output
+
+| employee_id | employee_name |
+|-------------|---------------|
+| 105 | Rahul |
+
+---
+
+# 6. RIGHT JOIN
+
+## Definition
+
+RIGHT JOIN returns all records from the right table and matching records from the left table.
+
+If no matching record exists, NULL values are returned for the left table's columns.
+
+## Example
+
+Display all departments, including departments without employees.
+
+```sql
+SELECT
+    e.employee_name,
+    d.department_name
+FROM Employees e
+RIGHT JOIN Departments d
+ON e.department_id = d.department_id;
+```
+
+## Expected Output
+
+| employee_name | department_name |
+|---------------|-----------------|
+| Arun | IT |
+| Priya | IT |
+| Deepan | HR |
+| Karthik | Finance |
+| NULL | Marketing |
+
+## Explanation
+
+- All departments are displayed.
+- Matching employees are included.
+- Marketing appears even though no employee belongs to it.
+
+### Real-World Use Case
+
+RIGHT JOIN can be used to identify:
+
+- Departments without employees.
+- Categories without products.
+- Regions without sales.
+
+## Find Departments Without Employees
+
+```sql
+SELECT
+    d.department_id,
+    d.department_name
+FROM Employees e
+RIGHT JOIN Departments d
+ON e.department_id = d.department_id
+WHERE e.employee_id IS NULL;
+```
+
+### Expected Output
+
+| department_id | department_name |
+|---------------|-----------------|
+| 40 | Marketing |
+
+---
+
