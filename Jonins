@@ -114,3 +114,63 @@ VALUES
 ```
 
 ---
+
+# 4. INNER JOIN
+
+## Definition
+
+INNER JOIN returns only the records that have matching values in both tables.
+
+If a record does not have a matching value in the other table, it will not appear in the result.
+
+## Syntax
+
+```sql
+SELECT columns
+FROM table1
+INNER JOIN table2
+ON table1.column = table2.column;
+```
+
+## Example
+
+Display employees along with their department names.
+
+```sql
+SELECT
+    e.employee_id,
+    e.employee_name,
+    d.department_name
+FROM Employees e
+INNER JOIN Departments d
+ON e.department_id = d.department_id;
+```
+
+## Expected Output
+
+| employee_id | employee_name | department_name |
+|-------------|---------------|-----------------|
+| 101 | Arun | IT |
+| 102 | Deepan | HR |
+| 103 | Priya | IT |
+| 104 | Karthik | Finance |
+
+## Explanation
+
+1. SQL reads records from the Employees table.
+2. It compares `department_id` with the Departments table.
+3. Matching records are combined.
+4. Employees without matching departments are excluded.
+
+Rahul is excluded because his department_id is NULL.
+
+### Real-World Use Case
+
+INNER JOIN is commonly used to combine:
+
+- Customer information with orders.
+- Employees with departments.
+- Products with categories.
+- Transactions with customer details.
+
+---
