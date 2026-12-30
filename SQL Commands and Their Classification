@@ -7,7 +7,6 @@ SQL commands are commonly classified into five major categories.
 1. DDL (Data Definition Language)
 
 Purpose: Defines and manages database structures.
-
 Command	Description
 CREATE	Creates database objects
 ALTER	Modifies existing database structures
