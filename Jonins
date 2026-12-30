@@ -317,3 +317,437 @@ WHERE e.employee_id IS NULL;
 
 ---
 
+# 7. FULL OUTER JOIN
+
+## Definition
+
+FULL OUTER JOIN returns all records from both tables.
+
+Matching records are combined.
+
+Unmatched records from either table are included with NULL values.
+
+## Example
+
+```sql
+SELECT
+    e.employee_name,
+    d.department_name
+FROM Employees e
+FULL OUTER JOIN Departments d
+ON e.department_id = d.department_id;
+```
+
+## Expected Output
+
+| employee_name | department_name |
+|---------------|-----------------|
+| Arun | IT |
+| Priya | IT |
+| Deepan | HR |
+| Karthik | Finance |
+| Rahul | NULL |
+| NULL | Marketing |
+
+## Explanation
+
+FULL OUTER JOIN combines the results of LEFT JOIN and RIGHT JOIN without duplicating the matched rows.
+
+It includes:
+
+- Employees with departments.
+- Employees without departments.
+- Departments without employees.
+
+### Real-World Use Case
+
+FULL OUTER JOIN is useful for:
+
+- Comparing records between two systems.
+- Identifying missing data.
+- Data reconciliation.
+- Validating source and target datasets.
+
+### Important Note
+
+PostgreSQL, SQL Server, and Oracle support FULL OUTER JOIN.
+
+MySQL does not directly support FULL OUTER JOIN.
+
+In MySQL, equivalent results can be achieved by combining LEFT JOIN and unmatched RIGHT JOIN records using UNION ALL.
+
+---
+
+# 8. CROSS JOIN
+
+## Definition
+
+CROSS JOIN returns every possible combination of rows from two tables.
+
+This operation is also called a Cartesian product.
+
+## Formula
+
+Total Rows = Rows in Table A × Rows in Table B
+
+Our sample tables contain:
+
+Employees = 5 rows
+
+Departments = 4 rows
+
+Total combinations = 5 × 4 = 20 rows
+
+## Example
+
+```sql
+SELECT
+    e.employee_name,
+    d.department_name
+FROM Employees e
+CROSS JOIN Departments d;
+```
+
+## Sample Output
+
+| employee_name | department_name |
+|---------------|-----------------|
+| Arun | IT |
+| Arun | HR |
+| Arun | Finance |
+| Arun | Marketing |
+| Deepan | IT |
+| Deepan | HR |
+| Deepan | Finance |
+| Deepan | Marketing |
+
+The complete result contains 20 rows.
+
+## Real-World Use Case
+
+CROSS JOIN is useful for:
+
+- Generating combinations.
+- Creating testing datasets.
+- Producing product-size combinations.
+- Building reporting combinations.
+
+### Performance Consideration
+
+CROSS JOIN can generate a very large number of rows.
+
+Always consider the number of records in both tables before using it.
+
+---
+
+# 9. SELF JOIN
+
+## Definition
+
+A SELF JOIN is a technique where a table is joined with itself.
+
+It is commonly used when records within the same table are related.
+
+Examples include:
+
+- Employees and managers.
+- Organizational hierarchies.
+- Parent-child relationships.
+
+## Create Employee Hierarchy Table
+
+```sql
+CREATE TABLE Employee_Hierarchy (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50),
+    manager_id INT
+);
+```
+
+## Insert Records
+
+```sql
+INSERT INTO Employee_Hierarchy
+(employee_id, employee_name, manager_id)
+VALUES
+(1, 'Arun', NULL),
+(2, 'Deepan', 1),
+(3, 'Priya', 1),
+(4, 'Karthik', 2);
+```
+
+## Example
+
+Display employees along with their manager names.
+
+```sql
+SELECT
+    e.employee_name AS employee,
+    m.employee_name AS manager
+FROM Employee_Hierarchy e
+LEFT JOIN Employee_Hierarchy m
+ON e.manager_id = m.employee_id;
+```
+
+## Expected Output
+
+| employee | manager |
+|----------|---------|
+| Arun | NULL |
+| Deepan | Arun |
+| Priya | Arun |
+| Karthik | Deepan |
+
+## Explanation
+
+The same table is referenced twice.
+
+`e` represents employees.
+
+`m` represents managers.
+
+The JOIN condition matches an employee's manager_id with the manager's employee_id.
+
+LEFT JOIN ensures employees without managers are also displayed.
+
+---
+
+# 10. SQL JOIN Comparison
+
+| JOIN Type | Description |
+|-----------|-------------|
+| INNER JOIN | Returns only matching records |
+| LEFT JOIN | Returns all left-table records and matching right-table records |
+| RIGHT JOIN | Returns all right-table records and matching left-table records |
+| FULL OUTER JOIN | Returns matching and unmatched records from both tables |
+| CROSS JOIN | Returns every possible combination |
+| SELF JOIN | Joins a table with itself |
+
+---
+
+# 11. SQL JOINs in Data Engineering
+
+SQL JOINs play an important role in data engineering workflows.
+
+## 1. Data Integration
+
+Data engineers combine information from multiple data sources.
+
+Example:
+
+Combining customer information with transaction records.
+
+## 2. ETL Pipelines
+
+During Extract, Transform, Load (ETL) operations, JOINs are used to enrich and transform datasets.
+
+Example:
+
+Combining sales transactions with product information.
+
+## 3. Data Warehousing
+
+JOINs are commonly used to combine fact and dimension tables.
+
+Example:
+
+```sql
+SELECT
+    f.order_id,
+    d.customer_name,
+    f.total_amount
+FROM Fact_Sales f
+INNER JOIN Dim_Customer d
+ON f.customer_id = d.customer_id;
+```
+
+This query illustrates how sales facts can be enriched with customer attributes.
+
+The tables are conceptual examples and are not part of the sample dataset created earlier.
+
+## 4. Data Quality Validation
+
+LEFT JOIN and FULL OUTER JOIN help identify missing or unmatched records.
+
+Example:
+
+```sql
+SELECT
+    e.employee_id,
+    e.employee_name
+FROM Employees e
+LEFT JOIN Departments d
+ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+```
+
+This query identifies employees whose department reference has no matching department record.
+
+---
+
+# 12. SQL JOIN Performance Optimization
+
+JOIN performance is important when processing large datasets.
+
+## Best Practices
+
+### 1. Use Appropriate JOIN Types
+
+Choose the JOIN type based on the required output.
+
+Avoid unnecessary JOIN operations.
+
+### 2. Index JOIN Columns
+
+Indexes can improve JOIN performance depending on the database engine, query plan, and data distribution.
+
+Example:
+
+```sql
+CREATE INDEX idx_employee_department
+ON Employees(department_id);
+```
+
+### 3. Avoid SELECT *
+
+Retrieve only the required columns.
+
+### 4. Filter Data When Appropriate
+
+Apply relevant filters to reduce unnecessary processing.
+
+Be careful when filtering outer-joined tables because WHERE conditions can change which unmatched rows are retained.
+
+### 5. Analyze Execution Plans
+
+Use database execution plans to understand JOIN strategies and performance bottlenecks.
+
+Common JOIN algorithms include:
+
+- Nested Loop Join
+- Hash Join
+- Merge Join
+
+The database optimizer chooses a strategy based on factors such as table sizes, indexes, statistics, and query conditions.
+
+---
+
+# 13. SQL JOIN Interview Questions
+
+## Beginner Level
+
+1. What is a JOIN in SQL?
+2. What is the difference between INNER JOIN and LEFT JOIN?
+3. What is RIGHT JOIN?
+4. What is FULL OUTER JOIN?
+5. What is CROSS JOIN?
+6. What is SELF JOIN?
+
+## Intermediate Level
+
+7. How do you find employees without departments?
+8. How do you identify departments without employees?
+9. What happens when JOIN columns contain NULL values?
+10. What is the difference between JOIN and UNION?
+11. Can we join more than two tables?
+12. What happens when duplicate JOIN keys exist?
+
+## Advanced Level
+
+13. How can JOIN performance be optimized?
+14. What is the difference between Hash Join and Nested Loop Join?
+15. How do JOINs work in data warehouses?
+16. How can JOINs cause duplicate records?
+17. What is a many-to-many JOIN?
+18. How do you validate data after joining two datasets?
+19. How do JOINs affect large-scale ETL pipelines?
+20. What is the difference between filtering in ON and WHERE clauses for an OUTER JOIN?
+
+---
+
+# 14. Hands-On Practice Problems
+
+Use the Employees and Departments tables created earlier.
+
+## Problem 1
+
+Display employee names along with department names.
+
+## Problem 2
+
+Find employees who do not belong to any department.
+
+## Problem 3
+
+Find departments that do not have employees.
+
+## Problem 4
+
+Display all employees and departments, including unmatched records.
+
+## Problem 5
+
+Find employees working in the IT department.
+
+## Problem 6
+
+Display employee names, department names, and salaries for employees earning more than 50000.
+
+## Problem 7
+
+Count the number of employees in each department, including departments with zero employees.
+
+## Problem 8
+
+Find employees working in the same department.
+
+## Problem 9
+
+Display employees along with their manager names using SELF JOIN.
+
+## Problem 10
+
+Find the highest-paid employee in each department.
+
+---
+
+# 15. Key Takeaways
+
+- JOINs combine related data from multiple tables.
+- INNER JOIN returns matching records.
+- LEFT JOIN preserves all records from the left table.
+- RIGHT JOIN preserves all records from the right table.
+- FULL OUTER JOIN includes matching and unmatched records from both tables.
+- CROSS JOIN generates all possible combinations.
+- SELF JOIN helps analyze relationships within the same table.
+- JOINs are essential for ETL pipelines, data integration, analytics, and data warehousing.
+- Understanding JOIN performance is important for data engineering.
+
+---
+
+# 16. Conclusion
+
+SQL JOINs are fundamental to relational database operations and data engineering.
+
+A strong understanding of JOIN types, matching conditions, NULL handling, and query performance is essential for developing reliable data pipelines and solving real-world data problems.
+
+This guide covers SQL JOIN concepts from beginner fundamentals to practical data engineering applications.
+
+---
+
+## Repository Information
+
+**Repository:** SQL-for-Data-engineering
+
+**GitHub Username:** deepan1708
+
+**Learning Focus:**
+- SQL Fundamentals
+- Advanced SQL
+- Data Engineering
+- Query Optimization
+- SQL Interview Preparation
+
+**Author:** Deepan Saravanan
+
+**Purpose:** Documenting SQL concepts, hands-on practice, and data engineering learning progress.
