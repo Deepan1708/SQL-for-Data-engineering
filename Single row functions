@@ -1,1 +1,38 @@
+SQL Single-Row Functions
 
+## Overview
+
+Single-row functions in SQL operate on individual rows and return one result for each row.
+
+These functions are commonly used for data manipulation, data cleaning, formatting, calculations, and transformations.
+
+Single-row functions play an important role in SQL queries and Data Engineering ETL processes.
+
+---
+
+## 1. String Functions
+
+String functions are used to manipulate and transform character data.
+
+### Common String Functions
+
+- UPPER() - Converts text to uppercase.
+- LOWER() - Converts text to lowercase.
+- INITCAP() - Capitalizes the first letter of each word.
+- LENGTH() - Returns the number of characters.
+- SUBSTR() - Extracts a portion of a string.
+- INSTR() - Finds the position of a substring.
+- TRIM() - Removes leading and trailing spaces.
+- REPLACE() - Replaces specified characters.
+- CONCAT() - Combines two strings.
+
+### Example
+
+SELECT
+    UPPER('deepan') AS uppercase_name,
+    LOWER('SQL DEVELOPER') AS lowercase_text,
+    INITCAP('data engineer') AS formatted_text,
+    LENGTH('DATABASE') AS character_count
+FROM dual;
+
+---
