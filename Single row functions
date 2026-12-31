@@ -36,3 +36,31 @@ SELECT
 FROM dual;
 
 ---
+
+## 2. Numeric Functions
+
+Numeric functions perform mathematical operations on numerical values.
+
+### Common Numeric Functions
+
+- ROUND() - Rounds a number to specified decimal places.
+- TRUNC() - Removes decimal places without rounding.
+- MOD() - Returns the remainder after division.
+- ABS() - Returns the absolute value.
+- CEIL() - Returns the smallest integer greater than or equal to a number.
+- FLOOR() - Returns the largest integer less than or equal to a number.
+
+### Example
+
+SELECT
+    ROUND(45.678, 2) AS rounded_value,
+    TRUNC(45.678, 2) AS truncated_value,
+    MOD(10, 3) AS remainder,
+    ABS(-25) AS absolute_value,
+    CEIL(12.3) AS ceiling_value,
+    FLOOR(12.9) AS floor_value
+FROM dual;
+
+---
+
+
