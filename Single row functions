@@ -109,5 +109,40 @@ SELECT
 FROM dual;
 
 ---
+## 5. NULL Handling Functions
+
+NULL handling functions are used to manage missing or unknown values.
+
+### Common NULL Functions
+
+- NVL() - Replaces NULL with a specified value.
+- NVL2() - Returns different values depending on whether an expression is NULL.
+- NULLIF() - Returns NULL when two expressions are equal.
+- COALESCE() - Returns the first non-NULL expression.
+
+### Example
+
+SELECT
+    NVL(NULL, 100) AS nvl_result,
+    NVL2(NULL, 'Available', 'Not Available') AS nvl2_result,
+    NULLIF(100, 100) AS nullif_result,
+    COALESCE(NULL, NULL, 500) AS coalesce_result
+FROM dual;
+
+---
+
+## Real-World Applications in Data Engineering
+
+SQL single-row functions are widely used in data engineering workflows.
+
+### 1. Data Cleaning
+
+Remove unwanted spaces and standardize text values.
+
+Example:
+
+SELECT
+    TRIM(UPPER(employee_name)) AS cleaned_name
+FROM employees;
 
 
