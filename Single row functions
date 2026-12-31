@@ -62,5 +62,52 @@ SELECT
 FROM dual;
 
 ---
+## 3. Date Functions
+
+Date functions are used to manipulate and calculate date values.
+
+### Common Date Functions
+
+- SYSDATE - Returns the current database server date and time.
+- ADD_MONTHS() - Adds or subtracts months from a date.
+- MONTHS_BETWEEN() - Calculates the number of months between two dates.
+- NEXT_DAY() - Returns the next occurrence of a specified weekday.
+- LAST_DAY() - Returns the last day of a month.
+- EXTRACT() - Extracts a specific date component.
+
+### Example
+
+SELECT
+    SYSDATE AS current_date,
+    ADD_MONTHS(SYSDATE, 3) AS future_date,
+    MONTHS_BETWEEN(
+        DATE '2026-12-01',
+        DATE '2026-01-01'
+    ) AS month_difference,
+    LAST_DAY(SYSDATE) AS month_end,
+    EXTRACT(YEAR FROM SYSDATE) AS current_year
+FROM dual;
+
+---
+
+## 4. Conversion Functions
+
+Conversion functions convert values from one data type to another.
+
+### Common Conversion Functions
+
+- TO_CHAR() - Converts numbers or dates into character values.
+- TO_DATE() - Converts character values into dates.
+- TO_NUMBER() - Converts character values into numbers.
+
+### Example
+
+SELECT
+    TO_CHAR(SYSDATE, 'DD-MM-YYYY') AS formatted_date,
+    TO_DATE('25-12-2026', 'DD-MM-YYYY') AS converted_date,
+    TO_NUMBER('1500') AS converted_number
+FROM dual;
+
+---
 
 
